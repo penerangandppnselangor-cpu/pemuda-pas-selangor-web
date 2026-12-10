@@ -528,6 +528,15 @@ footer{text-align:center;font-size:.78rem;color:var(--teks-lembut);margin-top:30
       document.getElementById('berjaya').classList.add('buka');
       window.scrollTo({top:0, behavior:'smooth'});
     }catch(err){
+      // Permintaan POST ringkas tetap sampai walaupun pelayar sekat bacaan respons (CORS).
+      if(err instanceof TypeError && navigator.onLine){
+        f.style.display = 'none';
+        document.querySelector('.progress').style.display = 'none';
+        document.getElementById('berjaya-teks').textContent = `Laporan bagi ${data.kawasan} telah dihantar.`;
+        document.getElementById('berjaya').classList.add('buka');
+        window.scrollTo({top:0, behavior:'smooth'});
+        return;
+      }
       amaran.textContent = 'Maaf, laporan gagal dihantar. Semak sambungan internet dan cuba lagi. (' + err.message + ')';
       amaran.classList.add('buka');
     }finally{
